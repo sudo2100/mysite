@@ -45,6 +45,10 @@
     }
 
     .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      align-items: center;
+      gap: 28px;
       position: relative;
       overflow: hidden;
       padding: 58px 64px 54px;
@@ -61,6 +65,17 @@
     .hero::before { top: -160px; right: -72px; width: 430px; height: 430px; box-shadow: 0 0 0 38px rgba(255,255,255,.07), 0 0 0 78px rgba(255,255,255,.05); }
     .hero::after { right: 160px; bottom: -185px; width: 270px; height: 270px; }
     .hero-inner { position: relative; z-index: 1; max-width: 620px; }
+    .profile-photo {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 220px;
+      height: 160px;
+      border: 3px solid rgba(255, 255, 255, .75);
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(7, 35, 69, .25);
+    }
     .eyebrow { margin: 0 0 13px; color: #eafaff; font-size: .76rem; font-weight: 800; letter-spacing: .18em; }
     h1 { margin: 0; font-size: clamp(2.65rem, 8vw, 4.3rem); font-weight: 850; letter-spacing: -.075em; line-height: 1.15; }
     .hero-copy { max-width: 490px; margin: 17px 0 0; color: #f2fbff; font-size: 1.05rem; }
@@ -124,6 +139,8 @@
       body { padding: 14px 10px; }
       .page { border-radius: 23px; }
       .hero { padding: 42px 25px 39px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; }
+      .profile-photo { width: min(100%, 260px); height: 150px; justify-self: end; }
       .hero::before { right: -230px; }
       .hero-copy { font-size: .96rem; }
       main { padding: 29px 23px 34px; }
@@ -154,6 +171,7 @@
         <p class="hero-copy">새로운 길을 걷고, 순간을 담고, 향긋한 커피를 내리는 것을 좋아합니다.</p>
         <span class="hero-pill">오늘도 한 걸음씩 배우는 중 ☁️</span>
       </div>
+      <img class="profile-photo" src="giyong.jpg" alt="바닷가 카페에 앉아 있는 종로 탐험가">
     </header>
 
     <main>
