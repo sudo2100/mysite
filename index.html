@@ -240,7 +240,22 @@
         const sky = typeof firstHour?.sky === "string" ? firstHour.sky.trim() : "";
         if (!Number.isFinite(temperature) || !sky) throw new Error("날씨 정보가 없습니다.");
         const formattedTemperature = Number.isInteger(temperature) ? temperature : Math.round(temperature);
-        display.textContent = `${formattedTemperature}℃ ${sky}`;
+        const skyIcons = {
+          "맑음": "☀️",
+          "구름많음": "⛅",
+          "흐림": "☁️",
+          "비": "🌧️",
+          "빗방울": "🌧️",
+          "눈": "❄️",
+          "눈날림": "❄️",
+          "비/눈": "🌨️",
+          "빗방울눈날림": "🌨️"
+        };
+        const skyDisplay = document.createElement("span");
+        skyDisplay.textContent = skyIcons[sky] || sky;
+        skyDisplay.title = sky;
+        skyDisplay.setAttribute("aria-label", sky);
+        display.replaceChildren(document.createTextNode(`${formattedTemperature}℃ `), skyDisplay);
       } catch {
         display.textContent = "날씨 정보 없음";
       }
@@ -248,6 +263,7 @@
   </script>
 </body>
 </html>
+
 
 
 
