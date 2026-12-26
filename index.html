@@ -28,6 +28,17 @@
       background: rgba(255,255,255,.72);
       box-shadow: 0 8px 24px rgba(49, 90, 115, .08);
     }
+    .weather-info {
+      flex: 0 0 auto;
+      align-self: center;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #e6f4fb;
+      color: #246b91;
+      font-size: .82rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .site-nav a {
       min-width: 108px;
       padding: 11px 18px;
@@ -46,7 +57,8 @@
     }
     @media (max-width: 480px) {
       .site-nav { margin-bottom: 14px; }
-      .site-nav a { flex: 1; min-width: 0; padding: 10px 12px; }
+      .weather-info { padding: 10px 8px; font-size: .72rem; }
+      .site-nav a { flex: 1; min-width: 0; padding: 10px 8px; font-size: .82rem; }
     }
     body {
       margin: 0;
@@ -176,6 +188,7 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="주요 메뉴">
+    <span class="weather-info" id="weather-info" role="status" aria-live="polite">날씨 정보 없음</span>
     <a href="index.html">홈</a>
     <a href="menu.html">카페 메뉴</a>
   </nav>
@@ -215,8 +228,30 @@
     </section>
     <footer>오늘의 작은 한 걸음이 멋진 웹사이트가 되도록</footer>
   </main>
+  <script>
+    (async function loadWeather() {
+      const display = document.getElementById("weather-info");
+      try {
+        const response = await fetch("weather.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("weather.json을 읽을 수 없습니다.");
+        const data = await response.json();
+        const firstHour = data?.hours?.[0];
+        const temperature = Number(firstHour?.temp);
+        const sky = typeof firstHour?.sky === "string" ? firstHour.sky.trim() : "";
+        if (!Number.isFinite(temperature) || !sky) throw new Error("날씨 정보가 없습니다.");
+        const formattedTemperature = Number.isInteger(temperature) ? temperature : Math.round(temperature);
+        display.textContent = `${formattedTemperature}℃ ${sky}`;
+      } catch {
+        display.textContent = "날씨 정보 없음";
+      }
+    })();
+  </script>
 </body>
 </html>
+
+
+
+
 
 
 
