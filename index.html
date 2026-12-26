@@ -133,6 +133,34 @@
       background: white;
       font-size: 1.2rem;
     }
+    .program-card {
+      margin-top: 18px;
+      padding: 24px clamp(22px, 5vw, 34px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 22px;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 14px 38px rgba(49, 119, 158, .1);
+      text-align: center;
+    }
+    .program-card h2 { margin: 0; }
+    .program-card p { margin: 8px 0 18px; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--deep-blue);
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 7px 16px rgba(36, 125, 178, .2);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .download-button:hover, .download-button:focus-visible { background: #176b9a; transform: translateY(-2px); }
+    .download-button:focus-visible { outline: 3px solid #a7dcf7; outline-offset: 3px; }
     footer { margin-top: 24px; text-align: center; color: #89a3b5; font-size: .82rem; }
     @media (max-width: 520px) {
       body { padding: 18px 14px; }
@@ -178,10 +206,18 @@
         <div class="goal"><span class="icon" aria-hidden="true">🚀</span><span>내 웹사이트 공개하기</span></div>
       </section>
     </section>
-    <footer>오늘의 작은 한 걸음이 멋진 웹사이트가 되도록...</footer>
+    <section class="program-card" aria-labelledby="program-title">
+      <h2 id="program-title">내가 만든 프로그램</h2>
+      <p>QR 코드를 간편하게 만들어 보세요.</p>
+      <a class="download-button" href="QRMaker.exe" download>
+        <span aria-hidden="true">⬇</span> QRMaker.exe 다운로드
+      </a>
+    </section>
+    <footer>오늘의 작은 한 걸음이 멋진 웹사이트가 되도록</footer>
   </main>
 </body>
 </html>
+
 
 
 
