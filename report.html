@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="날짜별 매출, 빵별 매출, 요일별 평균 판매 개수를 살펴보는 분석 보고서">
+  <title>매출 분석 보고서</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#536174; --blue:#2563eb; --line:#dce4ef; --paper:#fff; --bg:#f3f6fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.7; }
+    .page { width:min(100% - 32px, 960px); margin:0 auto; padding:28px 0 56px; }
+    .topbar { margin-bottom:20px; }
+    .home { color:var(--blue); font-weight:700; text-decoration:none; }
+    .home:hover, .home:focus-visible { text-decoration:underline; }
+    header { padding:26px 30px; border-radius:18px; color:white; background:linear-gradient(125deg,#153c83,#2563eb); }
+    h1 { margin:0 0 6px; font-size:clamp(1.7rem,4vw,2.35rem); line-height:1.25; }
+    header p { margin:0; color:#e4edff; }
+    .summary { margin:20px 0 28px; padding:20px 24px; border:1px solid var(--line); border-radius:14px; background:var(--paper); }
+    .summary h2 { margin:0 0 8px; font-size:1.15rem; }
+    .summary ul { margin:0; padding-left:1.25rem; }
+    .summary li + li { margin-top:3px; }
+    .report-section { margin-top:20px; padding:22px; border:1px solid var(--line); border-radius:16px; background:var(--paper); box-shadow:0 5px 18px rgba(24,45,78,.045); }
+    .report-section h2 { margin:0 0 4px; font-size:1.3rem; }
+    .report-section p { margin:8px 0 0; color:var(--muted); }
+    figure { margin:14px 0 0; }
+    img { display:block; width:100%; height:auto; border-radius:8px; }
+    figcaption { margin-top:8px; color:#69778a; font-size:.9rem; }
+    footer { padding-top:24px; color:#69778a; text-align:center; font-size:.88rem; }
+    @media (max-width:600px) {
+      .page { width:min(100% - 20px, 960px); padding-top:16px; }
+      header, .summary, .report-section { padding:18px; }
+      .report-section { margin-top:14px; }
+      .summary ul { padding-left:1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar" aria-label="페이지 이동"><a class="home" href="index.html">← 홈</a></nav>
+    <header>
+      <h1>매출 분석 보고서</h1>
+      <p>날짜별 매출과 제품·요일별 판매 흐름을 살펴봅니다.</p>
+    </header>
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">핵심 요약</h2>
+      <ul>
+        <li>날짜별 매출은 기간 내 오르내림이 크며, 뚜렷한 지속 상승·하락 흐름은 보이지 않습니다.</li>
+        <li>빵별 매출은 소금빵이 가장 높고, 깜파뉴가 가장 낮습니다.</li>
+        <li>요일별 평균 판매 개수는 토요일과 일요일이 평일보다 높게 나타납니다.</li>
+      </ul>
+    </section>
+
+    <section class="report-section" aria-labelledby="daily-title">
+      <h2 id="daily-title">1. 날짜별 매출</h2>
+      <p>일별 매출은 대체로 약 20만~40만 원대에서 움직이며, 일부 날짜에는 50만 원에 가까운 고점과 20만 원 아래의 저점이 나타납니다. 일별 변동이 큰 만큼 특정 하루의 실적보다 주간·월간 단위의 흐름을 함께 보는 것이 좋습니다.</p>
+      <figure>
+        <img src="daily_sales.png" alt="2026년 9월부터 12월 초까지 날짜별 매출을 나타낸 선 그래프. 매출은 큰 폭으로 오르내린다." loading="lazy">
+        <figcaption>그림 1. 날짜별 매출(원)</figcaption>
+      </figure>
+    </section>
+
+    <section class="report-section" aria-labelledby="bread-title">
+      <h2 id="bread-title">2. 빵별 매출</h2>
+      <p>소금빵 매출이 약 890만 원으로 가장 높고, 바게트와 식빵이 뒤를 잇습니다. 깜파뉴는 약 480만 원으로 가장 낮아 제품별 매출 차이가 확인됩니다. 상위 제품의 재고와 진열을 안정적으로 관리하고, 낮은 제품은 판매량이나 구성 변화를 살펴볼 수 있습니다.</p>
+      <figure>
+        <img src="bread_sales.png" alt="빵별 매출 가로 막대 그래프. 소금빵이 가장 높고 바게트, 식빵, 깜파뉴 순이다." loading="lazy">
+        <figcaption>그림 2. 빵별 매출(만원, 9~11월)</figcaption>
+      </figure>
+    </section>
+
+    <section class="report-section" aria-labelledby="weekday-title">
+      <h2 id="weekday-title">3. 요일별 평균 판매 개수</h2>
+      <p>토요일과 일요일의 평균 판매 개수는 약 23개로, 평일의 약 16~18개보다 많습니다. 주말 수요에 맞춰 생산량과 인력을 조정하면 품절을 줄이고 운영 효율을 높이는 데 도움이 됩니다.</p>
+      <figure>
+        <img src="weekday_sales.png" alt="요일별 평균 판매 개수 막대 그래프. 토요일과 일요일이 가장 높고 금요일이 가장 낮다." loading="lazy">
+        <figcaption>그림 3. 요일별 평균 판매 개수</figcaption>
+      </figure>
+    </section>
+    <footer>그래프에 표시된 값을 바탕으로 정리한 분석입니다.</footer>
+  </main>
+</body>
+</html>
