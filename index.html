@@ -56,9 +56,9 @@
       color: #176b9a;
     }
     @media (max-width: 480px) {
-      .site-nav { margin-bottom: 14px; }
-      .weather-info { padding: 10px 8px; font-size: .72rem; }
-      .site-nav a { flex: 1; min-width: 0; padding: 10px 8px; font-size: .82rem; }
+      .site-nav { margin-bottom: 14px; gap: 4px; }
+      .weather-info { padding: 10px 6px; font-size: .68rem; }
+      .site-nav a { flex: 1; min-width: 0; padding: 10px 5px; font-size: .78rem; }
     }
     body {
       margin: 0;
@@ -188,7 +188,7 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="주요 메뉴">
-    <!-- <span class="weather-info" id="weather-info" role="status" aria-live="polite">날씨 정보 없음</span> -->
+    <span class="weather-info" id="weather-info" role="status" aria-live="polite">날씨 정보 없음</span>
     <a href="index.html">홈</a>
     <a href="menu.html">카페 메뉴</a>
     <a href="report.html">판매 분석</a>
@@ -255,7 +255,6 @@
         const skyDisplay = document.createElement("span");
         skyDisplay.textContent = skyIcons[sky] || sky;
         skyDisplay.title = sky;
-        skyDisplay.setAttribute("aria-label", sky);
         display.replaceChildren(document.createTextNode(`${formattedTemperature}℃ `), skyDisplay);
       } catch {
         display.textContent = "날씨 정보 없음";
